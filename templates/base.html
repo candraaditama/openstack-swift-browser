@@ -1,49 +1,54 @@
 {% extends "core.html" %}
 {% load i18n %}
-    {% block head %}
-    <div class="navbar navbar-expand-sm bg-dark nav-dark fixed-top">
-       
-           
-                <a class="navbar-brand" href="{% url "containerview" %}">ADITAMA SWIFT BROWSER</a>
-                    <ul class="navbar-nav ml-auto">
+
+{% block head %}
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url "containerview" %}">ADITAMA SWIFT BROWSER</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="{% trans 'Toggle navigation' %}">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
                     {% if session.username %}
                         <li class="nav-item dropdown">
-                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-                                <strong class="hidden-phone">{{session.username}}</strong>
-                                <b class="caret"></b>
+                            <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-user me-1"></i><strong>{{ session.username }}</strong>
                             </a>
-                            <ul class="dropdown-menu">
+                            <ul class="dropdown-menu dropdown-menu-end">
                                 {% block menu_addons %}{% endblock %}
-                                <li class="dropdown-item">
-                                    <a href="{% url "login" %}">
-                                    <i class="fa fa-user"></i>
-                                    {% trans 'Keluar' %}
+                                <li>
+                                    <a href="{% url "login" %}" class="dropdown-item">
+                                        <i class="fa-solid fa-right-from-bracket me-1"></i>
+                                        {% trans 'Keluar' %}
                                     </a>
                                 </li>
                             </ul>
                         </li>
                     {% else %}
-                        <li>
-                            <a href="{% url "login" %}">
-                                <strong> {% trans 'MASUK' %}</strong>
+                        <li class="nav-item">
+                            <a href="{% url "login" %}" class="nav-link">
+                                <strong>{% trans 'MASUK' %}</strong>
                             </a>
-                            </li>
+                        </li>
                     {% endif %}
-                    </ul>
-                 </div>
-
-        <noscript>
-            <div class="container">
-                    <div class="alert alert-error">
-                        <button type="button" class="close" data-dismiss="alert">
-                            &times;
-                        </button>
-                        <strong>{% trans 'Warning!' %}</strong>
-                        {% trans 'You need JavaScript enabled to use all functions on this site.' %}
-                    </div>
+                </ul>
             </div>
-        </noscript>
-    {% endblock %}
+        </div>
+    </nav>
 
-    {% block content %}
-    {% endblock %}
+    <noscript>
+        <div class="container">
+            <div class="alert alert-warning d-flex align-items-center" role="alert">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                <div>
+                    <strong>{% trans 'Warning!' %}</strong>
+                    {% trans 'You need JavaScript enabled to use all functions on this site.' %}
+                </div>
+            </div>
+        </div>
+    </noscript>
+{% endblock %}
+
+{% block content %}
+{% endblock %}

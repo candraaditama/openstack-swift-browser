@@ -1,7 +1,8 @@
-from datetime import datetime
+from datetime import datetime, timezone
+
 from django import template
 from django.template.defaultfilters import stringfilter
-from django.utils.timezone import utc
+
 register = template.Library()
 
 
@@ -10,7 +11,7 @@ register = template.Library()
 def dateconv(value):
     try:
         value = datetime.strptime(value, "%Y-%m-%dT%H:%M:%S.%f")
-        value = value.replace(tzinfo=utc)
+        value = value.replace(tzinfo=timezone.utc)
     except ValueError:
-        value = 0.0
+        value = ""
     return value

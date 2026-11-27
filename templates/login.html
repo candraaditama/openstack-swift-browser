@@ -3,58 +3,40 @@
 
 {% block cssadd %}
     <style type="text/css">
-        html, body {background: #efefef;}
-        .modal-header {display: none;}
-        @media (min-height: 500px) { 
-            .modal-header {display: block;}
-            form {
-                max-width: 450px;
-                margin: 20px auto 20px;
-                margin-top: 150px;
-                padding:0;
-                background-color: #fff;
-                border: 0px solid #999;
-                border: 0px solid rgba(0, 0, 0, 0.3);
-                *border: 0px solid #999;
-                -webkit-border-radius: 6px;
-                -moz-border-radius: 6px;
-                border-radius: 6px;
-                -webkit-box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
-                -moz-box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
-                box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
-                -webkit-background-clip: padding-box;
-                -moz-background-clip: padding-box;
-                background-clip: padding-box;
-            }
-        } 
-        h3 {text-align:center;}
+        .login-card { max-width: 450px; margin: 100px auto 20px; }
+        .login-card h1 { font-size: 1.5rem; text-align: center; }
     </style>
 {% endblock %}
- 
-{% block content %}
-<form method="post" action="{% url "login" %}">
-    {% csrf_token %}
-    <div class="modal-header"><h3>SELAMAT DATANG</h3></div>
-    <div class="modal-body">
-        {% if messages %}
-            {% for message in messages %}
-                {% if message.level == 40 %}
-                    <div class="alert alert-error">
-                        {{message|safe}}
-                    </div>
-                {% endif %}
-            {% endfor %}
-        {% endif %}
-        <fieldset>
-            <label for="input-namaakun"><b>{% trans 'Nama Akun' %}</b></label>
-            <input class="form-control" id="input-namaakun"  name="username" type="text" placeholder="{% trans 'group:akun' %}"><br />
-            <label for="input-password"><b>{% trans 'Kata Kunci' %}</b></label>
-            <input class="form-control" id="input-password"  name="password" type="password" placeholder="{% trans 'Kata Kunci' %}">
-        </fieldset>
-    </div>
-    <div class="modal-footer">
-        <button type="submit" class="btn btn-primary">{% trans 'Masuk' %} <span class="icon-chevron-right icon-white"></span></button>
-    </div>
-</form>
-{% endblock %}
 
+{% block content %}
+<div class="container">
+    <div class="card shadow-sm login-card">
+        <div class="card-body p-4">
+            <h1 class="mb-4">SELAMAT DATANG</h1>
+            {% if messages %}
+                {% for message in messages %}
+                    {% if message.level == 40 %}
+                        <div class="alert alert-danger" role="alert">{{ message|safe }}</div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+            <form method="post" action="{% url "login" %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="input-namaakun" class="form-label"><strong>{% trans 'Nama Akun' %}</strong></label>
+                    <input class="form-control" id="input-namaakun" name="username" type="text" placeholder="{% trans 'group:akun' %}" autocomplete="username" required>
+                </div>
+                <div class="mb-4">
+                    <label for="input-password" class="form-label"><strong>{% trans 'Kata Kunci' %}</strong></label>
+                    <input class="form-control" id="input-password" name="password" type="password" placeholder="{% trans 'Kata Kunci' %}" autocomplete="current-password" required>
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">
+                        {% trans 'Masuk' %} <i class="fa-solid fa-chevron-right ms-1"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

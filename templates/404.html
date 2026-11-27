@@ -1,1 +1,14 @@
-Not Found.
+{% extends "core.html" %}
+{% load i18n %}
+
+{% block title %}404 &middot; Aditama Swift Browser{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center py-5">
+        <h1 class="display-4">404</h1>
+        <p class="lead">{% trans 'Halaman yang Anda cari tidak ditemukan.' %}</p>
+        <a href="{% url "containerview" %}" class="btn btn-primary">{% trans 'Kembali ke beranda' %}</a>
+    </div>
+</div>
+{% endblock %}

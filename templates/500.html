@@ -1,1 +1,14 @@
-Mohon maaf terjadi kesalahan server
+{% extends "core.html" %}
+{% load i18n %}
+
+{% block title %}500 &middot; Aditama Swift Browser{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center py-5">
+        <h1 class="display-4">500</h1>
+        <p class="lead">{% trans 'Mohon maaf, terjadi kesalahan pada server.' %}</p>
+        <a href="{% url "containerview" %}" class="btn btn-primary">{% trans 'Kembali ke beranda' %}</a>
+    </div>
+</div>
+{% endblock %}
